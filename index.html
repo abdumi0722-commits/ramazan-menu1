@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Рамазан — Шығыс асханасы / Восточная кухня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f6fbf8;
+      --bg-card: #ffffff;
+      --green-deep: #0b462b;
+      --green-mid: #146c43;
+      --green-soft: #e6f4ed;
+      --green-border: #cde5d8;
+      --crimson-sign: #c83232;
+      --gold-accent: #c59b38;
+      --text-dark: #152b20;
+      --text-muted: #527060;
+      --shadow-sm: 0 4px 14px rgba(11, 70, 43, 0.06);
+      --shadow-md: 0 10px 28px rgba(11, 70, 43, 0.12);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-dark);
+      background-image:
+        radial-gradient(circle at 20px 20px, rgba(20, 108, 67, 0.04) 2px, transparent 0),
+        radial-gradient(circle at 60px 60px, rgba(197, 155, 56, 0.04) 2px, transparent 0);
+      background-size: 80px 80px;
+      min-height: 100vh;
+    }
+
+    /* Верхняя панель навигации */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--green-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--green-deep);
+      cursor: pointer;
+    }
+
+    .brand-mini-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--crimson-sign);
+      letter-spacing: 0.5px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--green-border);
+      background: var(--bg-card);
+      color: var(--green-deep);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-pill:hover {
+      background: var(--green-soft);
+      border-color: var(--green-mid);
+      transform: translateY(-1px);
+    }
+
+    .btn-insta {
+      background: linear-gradient(135deg, #146c43 0%, #0b462b 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .btn-insta:hover {
+      background: linear-gradient(135deg, #198754 0%, #0f5937 100%);
+      color: #ffffff;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--green-soft);
+      border-radius: 999px;
+      padding: 3px;
+      border: 1px solid var(--green-border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-deep);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--green-deep);
+      color: #ffffff;
+    }
+
+    /* Главный блок с логотипом по мотивам вывески */
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, #ebf7f0 100%);
+      border-bottom: 2px solid var(--green-border);
+      padding: 28px 20px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(197, 155, 56, 0.06) 0px,
+        rgba(197, 155, 56, 0.06) 2px,
+        transparent 2px,
+        transparent 16px
+      );
+      pointer-events: none;
+    }
+
+    .logo-showcase {
+      position: relative;
+      max-width: 740px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1.5px solid var(--green-border);
+      border-radius: 24px;
+      padding: 18px 20px 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .logo-svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .service-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 7px 18px;
+      background: var(--green-deep);
+      color: #ffffff;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 12px rgba(11, 70, 43, 0.18);
+    }
+
+    .service-banner span.gold {
+      color: #f3d078;
+      font-weight: 700;
+    }
+
+    /* Панель категорий (сверху) */
+    .catalog-nav-wrap {
+      background: #ffffff;
+      border-bottom: 1px solid var(--green-border);
+      position: sticky;
+      top: 57px;
+      z-index: 90;
+    }
+
+    .catalog-nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .catalog-nav::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .catalog-nav::-webkit-scrollbar-thumb {
+      background: var(--green-border);
+      border-radius: 4px;
+    }
+
+    .cat-tab {
+      flex: 0 0 auto;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--green-border);
+      background: var(--bg-main);
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .cat-tab:hover {
+      border-color: var(--green-mid);
+      background: var(--green-soft);
+    }
+
+    .cat-tab.active {
+      background: var(--green-deep);
+      color: #ffffff;
+      border-color: var(--green-deep);
+      box-shadow: 0 4px 10px rgba(11, 70, 43, 0.2);
+    }
+
+    .cat-tab.chinese-tab {
+      border-color: #e2b4b4;
+      background: #fff6f6;
+      color: #9e2222;
+    }
+
+    .cat-tab.chinese-tab.active {
+      background: var(--crimson-sign);
+      color: #ffffff;
+      border-color: var(--crimson-sign);
+    }
+
+    /* Контейнер основного контента */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 440px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 40px;
+      border-radius: 999px;
+      border: 1.5px solid var(--green-border);
+      background: #ffffff;
+      font-size: 14px;
+      color: var(--text-dark);
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--green-mid);
+      box-shadow: 0 0 0 3px rgba(20, 108, 67, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .page-service-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: #ffffff;
+      border: 1px dashed var(--green-mid);
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-deep);
+    }
+
+    /* Заголовок раздела */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--green-border);
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--green-deep);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-ornament {
+      color: var(--gold-accent);
+      font-size: 20px;
+    }
+
+    .section-service-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green-mid);
+      background: var(--green-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Сетка карточек блюд */
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+    }
+
+    .dish-card {
+      background: var(--bg-card);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--green-mid);
+    }
+
+    .dish-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 165px;
+      background: #eaf5ef;
+      overflow: hidden;
+    }
+
+    .dish-img-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .dish-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(11, 70, 43, 0.88);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .dish-badge.cn {
+      background: rgba(200, 50, 50, 0.9);
+    }
+
+    .dish-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .dish-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .dish-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 12px;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .dish-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px dashed var(--green-border);
+    }
+
+    .dish-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--green-deep);
+    }
+
+    .dish-more {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green-mid);
+    }
+
+    /* Анимация дракона при входе в Китайское меню (2 секунды) */
+    .dragon-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: radial-gradient(circle at center, rgba(11, 70, 43, 0.86) 0%, rgba(7, 38, 24, 0.95) 100%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      pointer-events: none;
+    }
+
+    .dragon-overlay.active {
+      display: flex;
+      animation: fadeOverlay 2s ease-in-out forwards;
+    }
+
+    .dragon-ring {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dragon-orbit {
+      position: absolute;
+      inset: 0;
+      animation: spinDragon 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .dragon-center-text {
+      text-align: center;
+      color: #ffffff;
+      z-index: 2;
+    }
+
+    .dragon-center-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      color: #f3d078;
+      margin-bottom: 4px;
+    }
+
+    .dragon-center-text p {
+      font-size: 13px;
+      color: #d7efe2;
+    }
+
+    @keyframes spinDragon {
+      0% {
+        transform: rotate(0deg) scale(0.75);
+      }
+      70% {
+        transform: rotate(360deg) scale(1.04);
+      }
+      100% {
+        transform: rotate(360deg) scale(1);
+      }
+    }
+
+    @keyframes fadeOverlay {
+      0% { opacity: 0; }
+      15% { opacity: 1; }
+      82% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Модальные окна (Контакты админов и Детали блюда) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(11, 40, 26, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 22px;
+      border: 1.5px solid var(--green-border);
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      position: relative;
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--green-border);
+      background: var(--bg-main);
+      color: var(--text-dark);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--green-deep);
+      margin-bottom: 12px;
+    }
+
+    .admin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--bg-main);
+      border: 1px solid var(--green-border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .admin-info strong {
+      display: block;
+      font-size: 14px;
+      color: var(--text-dark);
+    }
+
+    .admin-info span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .admin-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-small {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--green-mid);
+      background: #ffffff;
+      color: var(--green-deep);
+      cursor: pointer;
+    }
+
+    .btn-small.fill {
+      background: var(--green-deep);
+      color: #ffffff;
+    }
+
+    /* Подвал */
+    .footer {
+      margin-top: 48px;
+      background: var(--green-deep);
+      color: #e4f3eb;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .footer-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .footer p {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .catalog-nav-wrap {
+        top: 94px;
+      }
+      .section-title {
+        font-size: 24px;
+      }
+      .dishes-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+      }
+      .dish-img-wrap {
+        height: 125px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Оверлей с драконом на 2 секунды при входе в Китайское меню -->
+  <div id="dragonOverlay" class="dragon-overlay">
+    <div class="dragon-ring">
+      <svg class="dragon-orbit" viewBox="0 0 280 280">
+        <defs>
+          <linearGradient id="dragonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f3d078" />
+            <stop offset="50%" stop-color="#e04848" />
+            <stop offset="100%" stop-color="#2ecc71" />
+          </linearGradient>
+        </defs>
+        <circle cx="140" cy="140" r="118" fill="none" stroke="url(#dragonGrad)" stroke-width="5" stroke-dasharray="28 10 12 10" stroke-linecap="round"/>
+        <!-- Голова стилизованного восточного дракона на орбите -->
+        <g transform="translate(140, 22)">
+          <path d="M-18,0 C-10,-16 12,-16 22,0 C12,12 -8,12 -18,0 Z" fill="#f3d078"/>
+          <path d="M-14,-8 L-26,-18 M-6,-10 L-14,-22" stroke="#e04848" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="6" cy="-3" r="2.5" fill="#0b462b"/>
+          <path d="M20,0 Q34,-6 42,2 Q32,4 20,2" fill="#e04848"/>
+        </g>
+        <!-- Хвост дракона -->
+        <g transform="translate(140, 258)">
+          <path d="M-20,0 Q0,14 20,0 Q0,-8 -20,0 Z" fill="#2ecc71"/>
+        </g>
+      </svg>
+      <div class="dragon-center-text">
+        <h3 id="dragonTitle">Қытай мәзірі</h3>
+        <p id="dragonSub">Шығыс дәмі • Китайская кухня</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Верхняя шапка с контактами админов, Instagram и языком -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini" onclick="selectCategory('all')">
+        <span style="font-size:20px;">☪</span>
+        <span class="brand-mini-title">Рамазан</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn-pill" onclick="openContactsModal()">
+          <span>📞</span>
+          <span data-i18n="contactsBtn">Контакты админов</span>
+        </button>
+
+        <a class="btn-pill btn-insta" href="https://instagram.com/" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>Instagram</span>
+        </a>
+
+        <div class="lang-switch">
+          <button class="lang-btn active" id="btnRu" onclick="setLang('ru')">РУС</button>
+          <button class="lang-btn" id="btnKz" onclick="setLang('kz')">ҚАЗ</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Главный экран с фирменным логотипом как на фасаде ресторана -->
+  <section class="hero">
+    <div class="logo-showcase">
+      <svg class="logo-svg" viewBox="0 0 640 215" xmlns="http://www.w3.org/2000/svg">
+        <!-- Декоративные вертикальные рейки фасада -->
+        <g stroke="#d5e6dc" stroke-width="2">
+          <line x1="115" y1="15" x2="115" y2="170"/><line x1="135" y1="15" x2="135" y2="170"/>
+          <line x1="155" y1="15" x2="155" y2="170"/><line x1="175" y1="15" x2="175" y2="170"/>
+          <line x1="195" y1="15" x2="195" y2="170"/><line x1="215" y1="15" x2="215" y2="170"/>
+          <line x1="235" y1="15" x2="235" y2="170"/><line x1="255" y1="15" x2="255" y2="170"/>
+          <line x1="275" y1="15" x2="275" y2="170"/><line x1="295" y1="15" x2="295" y2="170"/>
+          <line x1="315" y1="15" x2="315" y2="170"/><line x1="335" y1="15" x2="335" y2="170"/>
+          <line x1="355" y1="15" x2="355" y2="170"/><line x1="375" y1="15" x2="375" y2="170"/>
+          <line x1="395" y1="15" x2="395" y2="170"/><line x1="415" y1="15" x2="415" y2="170"/>
+          <line x1="435" y1="15" x2="435" y2="170"/><line x1="455" y1="15" x2="455" y2="170"/>
+          <line x1="475" y1="15" x2="475" y2="170"/><line x1="495" y1="15" x2="495" y2="170"/>
+          <line x1="515" y1="15" x2="515" y2="170"/>
+        </g>
+
+        <!-- Левый полукруглый восточный орнамент-медальон -->
+        <g transform="translate(105, 108)">
+          <path d="M 0,-46 A 46,46 0 0,0 0,46 Z" fill="#ffffff" stroke="#0b462b" stroke-width="2.5"/>
+          <path d="M -6,-34 A 34,34 0 0,0 -6,34" fill="none" stroke="#c59b38" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="-22" cy="0" r="7" fill="none" stroke="#146c43" stroke-width="2"/>
+          <path d="M-12,-18 Q-28,-12 -16,0 Q-28,12 -12,18" fill="none" stroke="#0b462b" stroke-width="2"/>
+        </g>
+
+        <!-- Правый полукруглый восточный орнамент-медальон -->
+        <g transform="translate(535, 108)">
+          <path d="M 0,-46 A 46,46 0 0,1 0,46 Z" fill="#ffffff" stroke="#0b462b" stroke-width="2.5"/>
+          <path d="M 6,-34 A 34,34 0 0,1 6,34" fill="none" stroke="#c59b38" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="22" cy="0" r="7" fill="none" stroke="#146c43" stroke-width="2"/>
+          <path d="M12,-18 Q28,-12 16,0 Q28,12 12,18" fill="none" stroke="#0b462b" stroke-width="2"/>
+        </g>
+
+        <!-- Фирменная каллиграфическая надпись «Рамазан» в стиле вывески -->
+        <text x="320" y="106" text-anchor="middle"
+              font-family="'Cormorant Garamond', Georgia, serif"
+              font-style="italic" font-weight="700" font-size="88"
+              fill="#c83232" stroke="#ffffff" stroke-width="2" paint-order="stroke">
+          Рамазан
+        </text>
+        <!-- Декоративный росчерк под логотипом -->
+        <path d="M 185,120 Q 320,136 465,112" fill="none" stroke="#c83232" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Нижняя зелёная вывеска: ШЫҒЫС АСХАНАСЫ | ВОСТОЧНАЯ КУХНЯ -->
+        <rect x="95" y="152" width="450" height="40" rx="10" fill="#0b462b"/>
+        <text x="320" y="177" text-anchor="middle"
+              font-family="'Montserrat', sans-serif"
+              font-weight="700" font-size="14.5" letter-spacing="2" fill="#ffffff">
+          ШЫҒЫС АСХАНАСЫ  •  ВОСТОЧНАЯ КУХНЯ
+        </text>
+      </svg>
+
+      <div class="service-banner">
+        <span>✦</span>
+        <span data-i18n="serviceBanner">Қызмет көрсету <span class="gold">10%</span> • Обслуживание <span class="gold">10%</span></span>
+        <span>✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Верхний каталог категорий -->
+  <nav class="catalog-nav-wrap">
+    <div class="catalog-nav" id="categoryTabs"></div>
+  </nav>
+
+  <!-- Основной блок каталога -->
+  <main class="container">
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Поиск блюда или ингредиента..." oninput="renderMenu()" />
+      </div>
+
+      <div class="page-service-pill">
+        <span>🛎️</span>
+        <span data-i18n="pageServiceNote">Обслуживание 10% включено в счёт / Қызмет көрсету 10%</span>
+      </div>
+    </div>
+
+    <div id="menuContainer"></div>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="footer-title">Рамазан — Шығыс асханасы / Восточная кухня</div>
+    <p data-i18n="footerService">На все позиции меню действует обслуживание 10% / Мәзірдегі барлық тағамдарға 10% қызмет көрсету қосылады</p>
+    <p style="margin-top:10px;">
+      <button class="btn-pill" onclick="openContactsModal()">📞 <span data-i18n="contactsBtn">Контакты админов</span></button>
+      <a class="btn-pill" href="https://instagram.com/" target="_blank" rel="noopener" style="margin-left:8px;">📸 Instagram</a>
+    </p>
+  </footer>
+
+  <!-- Модальное окно: Контакты администраторов -->
+  <div id="contactsModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'contactsModal')">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('contactsModal')">✕</button>
+      <h2 class="modal-title" data-i18n="adminsTitle">Контакты администраторов</h2>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;" data-i18n="adminsSub">
+        Бронь столов, банкеты и предзаказ блюд:
+      </p>
+
+      <div class="admin-row">
+        <div class="admin-info">
+          <strong data-i18n="admin1Name">Администратор (Зал / Бронь)</strong>
+          <span>+7 (700) 123-45-67</span>
+        </div>
+        <div class="admin-btns">
+          <a class="btn-small fill" href="tel:+77001234567">Позвонить</a>
+          <button class="btn-small" onclick="copyPhone('+77001234567', this)">Копия</button>
+        </div>
+      </div>
+
+      <div class="admin-row">
+        <div class="admin-info">
+          <strong data-i18n="admin2Name">Администратор (Доставка / Банкеты)</strong>
+          <span>+7 (707) 987-65-43</span>
+        </div>
+        <div class="admin-btns">
+          <a class="btn-small fill" href="tel:+77079876543">Позвонить</a>
+          <button class="btn-small" onclick="copyPhone('+77079876543', this)">Копия</button>
+        </div>
+      </div>
+
+      <div style="margin-top:16px; text-align:center;">
+        <a class="btn-pill btn-insta" href="https://instagram.com/" target="_blank" rel="noopener" style="width:100%; justify-content:center;">
+          📸 Наш Instagram — @ramazan_restaurant
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Карточка блюда -->
+  <div id="dishModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'dishModal')">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('dishModal')">✕</button>
+      <div id="modalCanvasWrap" style="width:100%; height:190px; border-radius:14px; overflow:hidden; margin-bottom:14px;"></div>
+      <h2 class="modal-title" id="modalDishName"></h2>
+      <p id="modalDishAltName" style="font-size:13px; color:var(--green-mid); font-weight:600; margin-bottom:10px;"></p>
+      <p id="modalDishDesc" style="font-size:14px; line-height:1.55; color:var(--text-dark); margin-bottom:16px;"></p>
+      <div style="display:flex; align-items:center; justify-content:space-between; padding-top:12px; border-top:1px solid var(--green-border);">
+        <span id="modalDishPrice" style="font-size:20px; font-weight:700; color:var(--green-deep);"></span>
+        <span style="font-size:12px; font-weight:600; color:var(--text-muted);" data-i18n="modalService">+ 10% обслуживание</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = 'ru';
+    let currentCategory = 'all';
+
+    const i18n = {
+      ru: {
+        contactsBtn: 'Контакты админов',
+        serviceBanner: 'Обслуживание <span class="gold">10%</span> • Қызмет көрсету <span class="gold">10%</span>',
+        pageServiceNote: 'Обслуживание 10% на все разделы меню',
+        footerService: 'На все позиции меню действует обслуживание 10%',
+        adminsTitle: 'Контакты администраторов',
+        adminsSub: 'Бронь столов, банкеты и предзаказ блюд:',
+        admin1Name: 'Администратор (Зал / Бронь)',
+        admin2Name: 'Администратор (Доставка / Банкеты)',
+        modalService: '+ 10% обслуживание',
+        searchPlaceholder: 'Поиск блюда или ингредиента...',
+        moreBtn: 'Подробнее →',
+        sectionService: 'Обслуживание 10%',
+        noDesc: 'Традиционный рецепт восточной кухни ресторана «Рамазан».'
+      },
+      kz: {
+        contactsBtn: 'Әкімшілер байланысы',
+        serviceBanner: 'Қызмет көрсету <span class="gold">10%</span> • Обслуживание <span class="gold">10%</span>',
+        pageServiceNote: 'Барлық бөлімдерге қызмет көрсету 10%',
+        footerService: 'Мәзірдегі барлық тағамдарға 10% қызмет көрсету қосылады',
+        adminsTitle: 'Әкімшілердің байланыс нөмірлері',
+        adminsSub: 'Үстел брондау, банкеттер және алдын ала тапсырыс:',
+        admin1Name: 'Әкімші (Зал / Бронь)',
+        admin2Name: 'Әкімші (Жеткізу / Банкет)',
+        modalService: '+ 10% қызмет көрсету',
+        searchPlaceholder: 'Тағам немесе құрамын іздеу...',
+        moreBtn: 'Толығырақ →',
+        sectionService: 'Қызмет көрсету 10%',
+        noDesc: '«Рамазан» мейрамханасының дәстүрлі шығыс рецепті.'
+      }
+    };
+
+    const categories = [
+      { id: 'all', ru: 'Все блюда', kz: 'Барлық тағамдар' },
+      { id: 'chinese', ru: '🐉 Китайское меню', kz: '🐉 Қытай мәзірі' },
+      { id: 'breakfast', ru: 'Завтраки', kz: 'Таңғы астар' },
+      { id: 'salads', ru: 'Салаты', kz: 'Салаттар' },
+      { id: 'soups', ru: 'Супы', kz: 'Сорпалар' },
+      { id: 'hot', ru: 'Горячие блюда', kz: 'Ыстық тағамдар' },
+      { id: 'lagman', ru: 'Лагманы', kz: 'Лағмандар' },
+      { id: 'tsomyan', ru: 'Цомяны', kz: 'Цомяндар' },
+      { id: 'company', ru: 'На компанию', kz: 'Компанияға' },
+      { id: 'steaks', ru: 'Стейки', kz: 'Стейктер' },
+      { id: 'fish', ru: 'Рыба', kz: 'Балық' },
+      { id: 'shashlik', ru: 'Шашлыки', kz: 'Кәуаптар' },
+      { id: 'assorti', ru: 'Ассорти', kz: 'Ассортиі' },
+      { id: 'pizza', ru: 'Пицца', kz: 'Пицца' },
+      { id: 'kids', ru: 'Детское меню', kz: 'Балалар мәзірі' },
+      { id: 'garnish', ru: 'Гарниры', kz: 'Қосымшалар' },
+      { id: 'dessert', ru: 'Выпечка и десерты', kz: 'Пісірмелер мен десерттер' },
+      { id: 'drinks', ru: 'Напитки и чай', kz: 'Сусындар және шай' }
+    ];
+
+    const dishes = [
+      // Завтраки
+      { cat: 'breakfast', kz: 'Күріш ботқасы', ru: 'Рисовая каша', dKz: '', dRu: '', price: '930 тг' },
+      { cat: 'breakfast', kz: 'Жарма ботқасы', ru: 'Манная каша', dKz: '', dRu: '', price: '930 тг' },
+      { cat: 'breakfast', kz: 'Сұлы жармасы', ru: 'Овсяная каша', dKz: '', dRu: '', price: '930 тг' },
+      { cat: 'breakfast', kz: 'Шакшука', ru: 'Шакшука', dKz: '', dRu: '', price: '1490 тг' },
+      { cat: 'breakfast', kz: '«Таңғы дуэт» таңғы асы', ru: 'Завтрак «Утренний Дуэт»', dKz: '', dRu: '', price: '1590 тг' },
+      { cat: 'breakfast', kz: 'Американдық таңғы ас', ru: 'Американский завтрак', dKz: '', dRu: '', price: '1990 тг' },
+      { cat: 'breakfast', kz: '«Гурмэ» таңғы асы', ru: 'Завтрак «Гурмэ»', dKz: '', dRu: '', price: '3230 тг' },
+
+      // Салаты (в т.ч. китайские)
+      { cat: 'salads', cn: true, kz: 'Жержаңғақ қосылған саумалдық', ru: 'Шпинат с арахисом', dKz: 'саумалдық, жержаңғақ, сарымсақ, соя сірке суы, күнжіт майы', dRu: 'шпинат, арахис, соевый соус, кунжутное масло', price: '1990 тг' },
+      { cat: 'salads', cn: true, kz: 'Ағаш саңырауқұлақтарынан жасалған салат', ru: 'Салат из древесных грибов', dKz: 'ағаш саңырауқұлақтары, көк пияз, ащы бұрыш, соя сірке суы', dRu: 'древесные грибы, зеленый лук, острый перец, соевый уксус', price: '1990 тг' },
+      { cat: 'salads', cn: true, kz: 'Лян фын', ru: 'Лян фын', dKz: 'қайнатылған крахмал, қызанақ, бұрыш, қияр, сарымсақ, жержаңғақ, соя сірке суы, кинза', dRu: 'вареный крахмал, помидоры, перец, огурцы, чеснок, арахис, соевый соус, кинза', price: '1790 тг' },
+      { cat: 'salads', cn: true, kz: 'Лян бян ДЧЕЗЫ', ru: 'Лян бян ДЧЕЗЫ', dKz: 'баялды, сарымсақ, бұрыш, кинза', dRu: 'баклажаны, чеснок, перец полугорький', price: '1990 тг' },
+      { cat: 'salads', cn: true, kz: 'Қытайша дайындалған қияр', ru: 'Огурцы по-китайски', dKz: 'қияр, сарымсақ, соя сірке суы, күнжіт майы', dRu: 'огурцы, чеснок, соевый уксус, кунжутное масло', price: '1590 тг' },
+      { cat: 'salads', cn: true, kz: 'Мубарак', ru: 'Мубарак', dKz: 'пісірілген сиыр еті, қызанақ, қияр, сарымсақ, саумалдық', dRu: 'отварная говядина, помидоры, огурцы, чеснок, шпинат', price: '2290 тг' },
+      { cat: 'salads', cn: true, kz: 'Бейжің салаты', ru: 'Пекинский салат', dKz: 'пісірілген сиыр еті, бұрыш, қияр, қызанақ, сарымсақ, соя сірке суы', dRu: 'отварная говядина, перец полугорький, огурцы, помидоры, кинза, чеснок, соевый уксус', price: '2490 тг' },
+      { cat: 'salads', cn: true, kz: 'Сиыр етінен жылы салат', ru: 'Теплый салат из говядины', dKz: 'сиыр еті, болгар бұрышы, пияз, баялды, шие қызанағы, чили бұрышы, соя тұздығы, кинза, күнжіт дәндері', dRu: 'говядина, перец болгарский, лук репчатый, баклажаны, помидоры черри, соевый соус, кинза, семена кунжута', price: '2590 тг' },
+      { cat: 'salads', cn: true, kz: 'Мало нью ру (ащы салат)', ru: 'Мало нью ру (острый салат)', dKz: 'сиыр еті, соя сірке суы, сарымсақ', dRu: 'говядина отварная, соевый уксус, чеснок', price: '3190 тг' },
+      { cat: 'salads', kz: 'Ақ желкен', ru: 'Белый парус', dKz: 'қияр, жұмыртқа, күркетауық орамы, голланд ірімшігі, майонез', dRu: 'огурцы, яйцо вареное, рулет индейки, сыр голландский, майонез', price: '1690 тг' },
+      { cat: 'salads', kz: 'Шеф салаты', ru: 'Шеф салат', dKz: 'сүзбе ірімшігі, шие қызанақтары, шампиньондар, күнзе', dRu: 'брынза, помидоры черри, шампиньоны, кинза', price: '2190 тг' },
+      { cat: 'salads', kz: 'Рамазан салаты', ru: 'Салат Рамазан', dKz: 'күркетауық орамы, шие қызанақтары, қияр корнишондары, майонез, голланд ірімшігі', dRu: 'рулет индейки, помидоры черри, корнишоны, майонез, сыр голландский', price: '1890 тг' },
+      { cat: 'salads', kz: 'Дәм әлемі', ru: 'Фантазия вкуса', dKz: 'қызылша, апельсин, кілегейлі ірімшік, анар соусы', dRu: 'свекла, апельсин, творожный сыр, гранатовый соус', price: '2390 тг' },
+      { cat: 'salads', kz: 'Қызылша салаты', ru: 'Свекольный салат', dKz: '', dRu: '', price: '1290 тг' },
+      { cat: 'salads', kz: '«Балғын» салаты (маймен / майонезбен)', ru: 'Свежий (с маслом / с майонезом)', dKz: 'қияр, қызанақ, пияз', dRu: 'огурцы, помидоры, лук репчатый', price: '1290 / 1390 тг' },
+      { cat: 'salads', kz: 'Ачучук', ru: 'Ачучук', dKz: 'қызанақ, пияз, ащы бұрыш', dRu: 'помидоры, лук репчатый, острый перец', price: '1490 тг' },
+      { cat: 'salads', kz: 'Винегрет', ru: 'Винегрет', dKz: '', dRu: '', price: '1390 тг' },
+      { cat: 'salads', cn: true, kz: 'Дүнгенше фунчеза', ru: 'Фунчеза по-дунгански', dKz: 'фунчоза, қияр, күнзе, сарымсақ, соя сірке суы', dRu: 'фунчоза, огурцы, кинза, чеснок, соевый уксус', price: '1390 тг' },
+      { cat: 'salads', kz: 'Тон астындағы майшабақ', ru: 'Селедка под шубой', dKz: '', dRu: '', price: '1640 тг' },
+      { cat: 'salads', kz: 'Оливье', ru: 'Оливье', dKz: '', dRu: '', price: '1740 тг' },
+      { cat: 'salads', kz: 'Салат Крабик', ru: 'Салат Крабик', dKz: 'теңіз шаян таяқшалары, күріш, болгар бұрышы, қияр, жүгері, майонез', dRu: 'крабовые палочки, рис, перец, огурцы, майонез', price: '1890 тг' },
+      { cat: 'salads', kz: 'Грек салаты', ru: 'Греческий салат', dKz: '', dRu: '', price: '1970 тг' },
+      { cat: 'salads', kz: 'Цезарь салаты (тауық / асшаян)', ru: 'Цезарь (с курицей / с креветками)', dKz: '', dRu: '', price: '2150 / 2850 тг' },
+      { cat: 'salads', kz: 'Малибу', ru: 'Малибу', dKz: '', dRu: '', price: '1790 тг' },
+      { cat: 'salads', kz: 'Руккола (етпен / асшаян / ірімшік)', ru: 'Руккола (с мясом / с креветками / с брынзой)', dKz: '', dRu: '', price: '2390 / 2590 / 1690 тг' },
+      { cat: 'salads', cn: true, kz: 'Сюрприз', ru: 'Сюрприз', dKz: 'қытырлақ баялды, сүзбе ірімшігі, шие қызанағы, қышқыл тұздық, кинза', dRu: 'хрустящие баклажаны и брынза в кляре, помидоры черри, кисло-сладкий соус, кинза', price: '2160 тг' },
+      { cat: 'salads', kz: 'Пайдалы', ru: 'Полезный', dKz: 'апельсин, қызылша, саумалдық, сүзбе ірімшігі, зәйтүн майы, қызыл пияз, грек жаңғағы', dRu: 'апельсин, свекла, шпинат, брынза, масло оливковое, красный лук, грецкий орех', price: '1890 тг' },
+      { cat: 'salads', cn: true, kz: 'Азиаттық салат', ru: 'Азиатский салат', dKz: 'баялды, қызанақ, кинза, тәтті тұздық', dRu: 'баклажаны, помидоры, кинза, сладкий соус', price: 'по запросу' },
+      { cat: 'salads', kz: 'Саңырауқұлақ салаты', ru: 'Грибной', dKz: 'шие қызанақ, бал саңырауқұлақтары, тауық сүбесі, бұрыш', dRu: 'помидоры черри, опята, шампиньоны, лук репчатый, куриное филе', price: '1790 тг' },
+
+      // Супы
+      { cat: 'soups', cn: true, kz: 'Асшаяны бар сорпа', ru: 'Суп с креветками', dKz: 'асшаяндар, картоп, ағаш саңырауқұлақтары, фунчеза, ащы бұрыш', dRu: 'креветки, картофель, перец, древесные грибы, фунчоза', price: '2090 тг' },
+      { cat: 'soups', cn: true, kz: 'Вудан тан', ru: 'Вудан тан', dKz: 'сиыр еті, қасқыржем, шампиньондар, ағаш саңырауқұлақтары, басай, асжапырақ', dRu: 'говядина, спаржа, шампиньоны, древесные грибы, бассай, шпинат', price: '1940 тг' },
+      { cat: 'soups', cn: true, kz: 'Сан тан ру', ru: 'Сан тан ру', dKz: 'қышқыл-ащы сорпа, сиыр еті, ағаш саңырауқұлақтары, фунчеза, басай, асжапырағы', dRu: 'кисло-острый суп, говядина, древесные грибы, фунчеза, бассай, шпинат', price: '1890 тг' },
+      { cat: 'soups', cn: true, kz: 'Вянзы тан', ru: 'Вянзы тан', dKz: 'бұршақ еттер, фунчоза, тофу', dRu: 'фрикадельки, фунчоза, тофу', price: '1940 тг' },
+      { cat: 'soups', cn: true, kz: 'Дүнгенше сорпа', ru: 'Суп по-дунгански', dKz: 'сиыр еті, ағаш саңырауқұлақтары, бұршақ ет, асжапырақ, лян фын', dRu: 'говядина, древесные грибы, фрикадельки, шпинат, лян фын', price: '1990 тг' },
+      { cat: 'soups', kz: 'Сорпа', ru: 'Шорва', dKz: 'қой еті, сәбіз, болгар бұрышы, картоп', dRu: 'мясо баранины, перец болгарский, морковь, картофель', price: '1890 тг' },
+      { cat: 'soups', kz: 'Қазақша сорпа', ru: 'Мясо по-казахски', dKz: 'жайма, пияз, сиыр еті, қазы, картоп', dRu: 'тесто раскатанное вручную, говядина, казы, лук репчатый, картофель', price: '1820 тг' },
+      { cat: 'soups', cn: true, kz: 'Рамён сиыр етімен', ru: 'Рамён с говядиной', dKz: '', dRu: '', price: '2150 тг' },
+      { cat: 'soups', kz: 'Бозбаш сорпасы', ru: 'Суп бозбаш', dKz: 'қой еті сүйегімен, картоп, нохат, болгар бұрышы', dRu: 'мясо баранины, картофель, нохат, болгарский перец', price: 'по запросу' },
+      { cat: 'soups', kz: 'Көк сорпа (шұжықпен / етпен)', ru: 'Окрошка (с колбасой / с мясом)', dKz: '', dRu: '', price: '1390 / 1690 тг' },
+      { cat: 'soups', kz: 'Тауық етінен жасалған үй кеспесі', ru: 'Лапша по-домашнему', dKz: '', dRu: '', price: '1490 тг' },
+      { cat: 'soups', kz: 'Саңырауқұлақ крем сорпасы', ru: 'Грибной крем-суп', dKz: 'кілегей, шампиньондар, кептірілген нан', dRu: 'сливки, шампиньоны, сухарики', price: '1690 тг' },
+      { cat: 'soups', kz: 'Тұздықты сорпа', ru: 'Солянка', dKz: 'майда туралған ет, шұжық, зәйтүн, қаймақ, лимон', dRu: 'мелко нарезанная говядина, колбаса, маслины, сметана, лимон', price: '1860 тг' },
+      { cat: 'soups', kz: 'Мампар', ru: 'Мампар', dKz: '', dRu: '', price: '1890 тг' },
+      { cat: 'soups', kz: 'Тұшпара (сорпамен / ащы)', ru: 'Пельмени (с бульоном / с острым бульоном)', dKz: '', dRu: '', price: '1590 / 1690 тг' },
+      { cat: 'soups', kz: 'Жасымық сорпасы', ru: 'Чечевичный крем-суп', dKz: 'жасымықтан жасалған крем сорпа', dRu: 'чечевичный крем-суп', price: '1590 тг' },
+
+      // Горячие блюда (в т.ч. китайская кухня)
+      { cat: 'hot', kz: 'Манты жусаймен (ашытылған / қуырылған)', ru: 'Манты с джусаем (дрожжевое / обжаренные)', dKz: '', dRu: '', price: '1990 / 2090 тг' },
+      { cat: 'hot', kz: 'Манты етпен (буға / қуырылған)', ru: 'Манты с мясом (обычные / обжаренные)', dKz: '', dRu: '', price: '2290 / 2390 тг' },
+      { cat: 'hot', kz: 'Манты асқабақпен (буға / қуырылған)', ru: 'Манты с тыквой (обычные / обжаренные)', dKz: '', dRu: '', price: '2190 / 2190 тг' },
+      { cat: 'hot', kz: 'Картоп тілімдері бар қой еті', ru: 'Баранина с картофельными дольками', dKz: '', dRu: '', price: '3190 тг' },
+      { cat: 'hot', kz: 'Жиз', ru: 'Жиз', dKz: 'алдын ала бұқтырылған, содан кейін майда қуырылған сиыр еті, фри', dRu: 'предварительное тушение, после обжаренные на масле кусочки говядины, фри', price: '4290 тг' },
+      { cat: 'hot', kz: 'Долма', ru: 'Долма', dKz: '', dRu: '', price: '1920 тг' },
+      { cat: 'hot', kz: 'Картоппен варениктер', ru: 'Вареники с картофелем', dKz: '', dRu: '', price: '1100 тг' },
+      { cat: 'hot', cn: true, kz: 'Тан су Джи', ru: 'Тан су Джи', dKz: 'қышқыл тәтті тұздықтағы тауық сүбесі', dRu: 'куриное филе в кисло-сладком соусе', price: '2670 тг' },
+      { cat: 'hot', cn: true, kz: 'Хун шау чезы', ru: 'Хун шау чезы', dKz: 'баялды тілімдері, ағаш саңырауқұлақтары, көкөністер', dRu: 'дольки баклажана, древесные грибы, овощи', price: '2390 тг' },
+      { cat: 'hot', cn: true, kz: 'Чин цей ру', ru: 'Чин цей ру', dKz: 'балдыркөк, сиыр еті, ащы бұрыш', dRu: 'сельдерей, говядина, полугорький перец', price: '3190 тг' },
+      { cat: 'hot', kz: 'Тауық еті қосылған картоп', ru: 'Фри с курицей', dKz: '', dRu: '', price: '2390 тг' },
+      { cat: 'hot', kz: 'Ет қосылған картоп', ru: 'Фри с мясом', dKz: '', dRu: '', price: '3290 тг' },
+      { cat: 'hot', cn: true, kz: 'Ганза мору', ru: 'Ганза мору', dKz: 'жұмыртқа қамырындағы аспа саңырауқұлақтары', dRu: 'вешенки в яичном кляре', price: '3590 тг' },
+      { cat: 'hot', cn: true, kz: 'Суан ла ру дин', ru: 'Суан ла ру дин', dKz: 'қышқыл-тұщы тұздықтағы сиыр еті, көкөністер', dRu: 'говядина и овощи в кисло-острой обжарке', price: '3190 тг' },
+      { cat: 'hot', kz: 'Жасыл пияз қосылған ет', ru: 'Мясо с зелёным луком', dKz: '', dRu: '', price: '4950 тг' },
+      { cat: 'hot', kz: 'Казан кебаб', ru: 'Казан кебаб', dKz: 'қуырылған сиыр еті, пияз, дәмдеуіштер', dRu: 'обжаренная говядина, лук репчатый, специи', price: '4950 тг' },
+      { cat: 'hot', cn: true, kz: 'Ган бян Джи', ru: 'Ган бян Джи', dKz: 'қамырдағы тауық тілімдері (сүйекті), жер жаңғақ, көкөніс, ащы дәмдеуіштер', dRu: 'окорочка в кляре кусочками (с косточкой), арахис, овощи, острые специи', price: '3690 тг' },
+      { cat: 'hot', cn: true, kz: 'Ган го Джи пяр', ru: 'Ган го Джи пяр', dKz: 'қуырылған тауық сүбесі, хош иісті ерекше ащы дәмдеуіштер, көкөністер', dRu: 'обжаренная курица, ароматные острые специи, овощи', price: '3260 тг' },
+      { cat: 'hot', cn: true, kz: 'Ган го тофу', ru: 'Ган го тофу', dKz: 'тофу, хош иісті ерекше ащы дәмдеуіштер, көкөністер', dRu: 'тофу, ароматные острые специи, овощи', price: '3090 тг' },
+      { cat: 'hot', cn: true, kz: 'Ган го ню ду', ru: 'Ган го ню ду', dKz: 'пісірілген қарын, хош иісті ащы ерекше дәмдеуіштер, көкөністер', dRu: 'вареная требуха, ароматные острые специи, овощи', price: '5900 тг' },
+      { cat: 'hot', cn: true, kz: 'Ган го ню ру', ru: 'Ган го ню ру', dKz: 'қуырылған сиыр еті, хош иісті ерекше ащы дәмдеуіштер, көкөністер', dRu: 'обжаренная говядина, ароматные острые специи, овощи', price: '5900 тг' },
+      { cat: 'hot', cn: true, kz: 'Ган го щян ля щи', ru: 'Ган го щян ля щи', dKz: 'асшаяндар, хош иісті ерекше ащы дәмдеуіштер, көкөністер', dRu: 'креветки, ароматные острые специи, овощи', price: '6190 тг' },
+      { cat: 'hot', kz: 'Үйде дайындалған бауыр', ru: 'Печень по-домашнему', dKz: '', dRu: '', price: '1790 тг' },
+      { cat: 'hot', kz: 'Қойдың хош иісті сан еті', ru: 'Ароматная баранья ножка', dKz: '', dRu: '', price: '3190 тг' },
+      { cat: 'hot', kz: 'Қуырдақ (қой еті)', ru: 'Куырдак (мясо баранины)', dKz: '', dRu: '', price: '4290 тг' },
+      { cat: 'hot', kz: 'Фетучини (тауық / асшаян)', ru: 'Фетучини (с курицей / с креветками)', dKz: '', dRu: '', price: '3290 / 3490 тг' },
+      { cat: 'hot', cn: true, kz: 'Дан чау фан', ru: 'Дан чау фан', dKz: 'тауық жұмыртқасы, күріш және көкөністер', dRu: 'куриное яйцо, рис и овощи', price: '1690 тг' },
+      { cat: 'hot', cn: true, kz: 'Туду сыр', ru: 'Туду сыр', dKz: 'жартылай пісірілген картоп, ащы бұрыш', dRu: 'полусырой картофель, острый перец', price: '1690 тг' },
+      { cat: 'hot', kz: 'Жұмыртқасы бар жусай', ru: 'Джусай с яйцом', dKz: '', dRu: '', price: '1790 тг' },
+      { cat: 'hot', cn: true, kz: 'Ган бян ду Джау', ru: 'Ган бян ду Джау', dKz: 'жасыл бұршақ, сарымсақ, ащы бұрыш', dRu: 'стручковая фасоль, чеснок, перец', price: '2390 тг' },
+      { cat: 'hot', cn: true, kz: 'Мало тофу', ru: 'Мало тофу', dKz: 'ащы дәмдеуіштермен қуырылған тофу', dRu: 'тофу обжаренный с острыми специями', price: '2590 тг' },
+      { cat: 'hot', cn: true, kz: 'Ган го туду пяр', ru: 'Ган го туду пяр', dKz: 'картоп, хош иісті ерекше ащы дәмдеуіштер', dRu: 'картофель, ароматные острые специи', price: '2490 тг' },
+      { cat: 'hot', cn: true, kz: 'Лазы Джи', ru: 'Лазы Джи', dKz: 'тауық аяқтары, жартылай ащы бұрыш', dRu: 'окорочка, полугорький перец', price: '2790 тг' },
+      { cat: 'hot', cn: true, kz: '«Рамазан» сяй', ru: '«Рамазан» сяй', dKz: 'пісірілген сиыр еті, балдыркөк, ағаш саңырауқұлақтары, көкөністер', dRu: 'отварная говядина, сельдерей, древесные грибы, овощи', price: '3390 тг' },
+      { cat: 'hot', cn: true, kz: 'Лазы ру', ru: 'Лазы ру', dKz: 'сиыр еті, көкөністер, ірі кесілген баялды, дәмдеуіштер', dRu: 'полугорький перец, говядина, специи', price: '3390 тг' },
+      { cat: 'hot', cn: true, kz: 'Джанду Ру сяй', ru: 'Джанду Ру сяй', dKz: 'сиыр еті, жасыл бұршақ, дәмдеуіштер', dRu: 'говядина, стручковая фасоль, специи', price: '3490 тг' },
+      { cat: 'hot', kz: 'Өкпе әсіп', ru: 'Өкпе әсіп', dKz: 'қойдың өкпесі, салмасы бар шұжық, көкөністер, дәмдеуіштер', dRu: 'легкие баранины, заправленная колбаса, овощи, специи', price: '2890 тг' },
+      { cat: 'hot', cn: true, kz: 'Мошуру сяй', ru: 'Мошуру сяй', dKz: 'сиыр еті, жұмыртқа, ағаш саңырауқұлақтары, көкөністер және дәмдеуіштер', dRu: 'говядина, яйца, древесные грибы, овощи и специи', price: '3390 тг' },
+      { cat: 'hot', cn: true, kz: 'Гун бау Джи дин', ru: 'Гун бау Джи дин', dKz: 'қышқыл-тұщы тұздықтағы тауық сүбесі, жер жаңғақ, көкөністер', dRu: 'куриное филе, арахис, овощи в кисло-сладком соусе', price: '2690 тг' },
+      { cat: 'hot', cn: true, kz: 'Хун шау вянзы', ru: 'Хун шау вянзы', dKz: 'бұршақ еттер, ағаш саңырауқұлақтары, бұрыш, дәмдеуіштер', dRu: 'фрикадельки, древесные грибы, овощи, специи', price: '2690 тг' },
+      { cat: 'hot', cn: true, kz: 'Ма ру сяй', ru: 'Ма ру сяй', dKz: 'фунчеза мен көкөністер қосылған жылқы еті', dRu: 'фунчоза, овощи, конина, специи', price: '3190 тг' },
+      { cat: 'hot', kz: 'Етпен фунчоза', ru: 'Фунчоза с мясом', dKz: '', dRu: '', price: '2790 тг' },
+      { cat: 'hot', cn: true, kz: 'Қарын сяй', ru: 'Қарын сяй', dKz: '', dRu: '', price: '2790 тг' },
+      { cat: 'hot', kz: 'Өзбекше палау', ru: 'Плов по-узбекски', dKz: 'күріш, сары және қызыл сәбіз, нохат, мейіз', dRu: 'рис, морковь желтая и красная, нохат, изюм', price: '2590 тг' },
+      { cat: 'hot', kz: 'Қазы мен ет қосылған палау', ru: 'Плов с казы и мясом', dKz: '', dRu: '', price: '3390 тг' },
+      { cat: 'hot', kz: 'Өзбекше нарын', ru: 'Нарын по-узбекски', dKz: 'қазы, тілімделіп кесілген салқын қамыр, сиыр еті және сорпа', dRu: 'казы, холодное тесто нарезанное соломкой, говядина, бульон', price: '1960 тг' },
+      { cat: 'hot', kz: 'Ет тамақ', ru: 'Бешбармак', dKz: 'қазы, қамыр, сиыр еті және сорпа', dRu: 'казы, тесто, говядина, бульон', price: '2690 тг' },
+      { cat: 'hot', kz: 'Бұқтырма', ru: 'Тушенка', dKz: 'бұқтырылған сиыр еті', dRu: 'тушеная говядина', price: '4290 тг' },
+      { cat: 'hot', kz: 'Кала пачак', ru: 'Кала пачак', dKz: 'сиыр сирақтары, көкөністер, дәмдеуіштер', dRu: 'лытки говядины, овощи, специи', price: '2990 тг' },
+      { cat: 'hot', cn: true, kz: 'Бейжіңше баялды', ru: 'Баклажаны по-пекински', dKz: 'сиыр еті, қызанақ, баялды, ащы бұрыш, дәмдеуіштер', dRu: 'говядина, помидоры, перец полугорький, специи', price: '2990 тг' },
+      { cat: 'hot', cn: true, kz: 'Чёзы ру сяй', ru: 'Чёзы ру сяй', dKz: 'сиыр еті, көкөністер, ірі кесілген баялды, дәмдеуіштер', dRu: 'баклажаны крупной нарезки, говядина, овощи, специи', price: '3190 тг' },
+      { cat: 'hot', cn: true, kz: 'Жа Щян Ду Фу', ru: 'Жа Щян Ду Фу', dKz: 'тофу, ағаш саңырауқұлақтары, көкөністер', dRu: 'тофу, древесные грибы, овощи', price: '2790 тг' },
+      { cat: 'hot', kz: 'Дуэт', ru: 'Дуэт', dKz: 'сиыр еті, тауық сүбесі, көкөністер, дәмдеуіштер', dRu: 'говядина, филе курицы, овощи, специи', price: 'по запросу' },
+      { cat: 'hot', kz: 'Кілегейлі тұздықтағы саңырауқұлақ қосылған тауық еті', ru: 'Курица с грибами в сливочном соусе (с гарниром)', dKz: '', dRu: '', price: '2890 тг' },
+      { cat: 'hot', kz: 'Бризоль (гарнирмен)', ru: 'Бризоль (с гарниром)', dKz: '', dRu: '', price: '2390 тг' },
+      { cat: 'hot', kz: 'Тайша дайындалған сиыр еті (күрішпен)', ru: 'Мясо по-тайски (с рисом)', dKz: 'сиыр еті, қияр, қызанақ, ащы бұрыш', dRu: 'говядина, огурцы, помидоры, перец полугорький', price: '2990 тг' },
+      { cat: 'hot', kz: 'Жұмыртқасы бар бифштекс (гарнирмен)', ru: 'Бифштекс с яйцом (с гарниром)', dKz: '', dRu: '', price: '2350 тг' },
+      { cat: 'hot', kz: 'Котлеттер (2 дана, гарнирмен)', ru: 'Котлеты (2 штуки, с гарниром)', dKz: '', dRu: '', price: '2250 тг' },
+      { cat: 'hot', kz: 'Бефстроганов (гарнирмен)', ru: 'Бефстроганов (с гарниром)', dKz: 'сиыр еті, кілегей, шампиньондар, пияз', dRu: 'говядина, сливки, шампиньоны, лук', price: '2990 тг' },
+      { cat: 'hot', cn: true, kz: 'Тебян тофу', ru: 'Тебян тофу', dKz: 'тофу, көкөністер, дәмдеуіштер', dRu: 'тофу, овощи, специи', price: '2790 тг' },
+      { cat: 'hot', cn: true, kz: 'Тебян Джи', ru: 'Тебян Джи', dKz: 'тауық сүбесі, көкөністер, дәмдеуіштер', dRu: 'куриное филе в кляре, овощи, специи', price: '3490 тг' },
+      { cat: 'hot', cn: true, kz: 'Тебян ню ру', ru: 'Тебян ню ру', dKz: 'көкөністермен саңырауқұлақтары бар жұмсақ сиыр еті', dRu: 'нежная говядина обжаренная с овощами и грибами', price: '3790 тг' },
+      { cat: 'hot', cn: true, kz: 'Тебян ян пай', ru: 'Тебян ян пай', dKz: 'қойдың қабырғасы, көкөністер, дәмдеуіштер', dRu: 'ребра баранины, овощи, специи', price: '4390 тг' },
+
+      // Лагманы
+      { cat: 'lagman', kz: 'Рамазан лагман', ru: 'Рамазан лагман', dKz: 'балдыркөк, қайнаған сиыр еті, пекиндік қырыққабат, пияз, дәмдеуіштер', dRu: 'отварная говядина, сельдерей, пекинская капуста, лук репчатый, специи', price: '2590 тг' },
+      { cat: 'lagman', kz: 'Мошуру лагман', ru: 'Мошуру лагман', dKz: 'сиыр еті, көкөністер, ағаш саңырауқұлақтары, пияз, дәмдеуіштер', dRu: 'говядина, овощи, древесные грибы, лук репчатый, специи', price: '2370 тг' },
+      { cat: 'lagman', kz: 'Хау Хо лагман', ru: 'Хау Хо лагман', dKz: 'сиыр еті, көкөністер, жұмыртқа құймағы, пияз, дәмдеуіштер', dRu: 'говядина, овощи, яичный блинчик, лук репчатый, специи', price: '2290 тг' },
+      { cat: 'lagman', kz: 'Чин сайр ру лагман', ru: 'Чин сайр ру лагман', dKz: 'сиыр еті, көкөністер, балдыркөк, пияз, дәмдеуіштер', dRu: 'говядина, овощи, сельдерей, лук репчатый, специи', price: '2390 тг' },
+      { cat: 'lagman', kz: 'Суйру лагман', ru: 'Суйру лагман', dKz: 'майда туралған сиыр еті, көкөністер, пияз, дәмдеуіштер', dRu: 'мелко нарезанная говядина, овощи, лук репчатый, специи', price: '1890 тг' },
+      { cat: 'lagman', kz: 'Етті лағман', ru: 'Мясной лагман', dKz: 'сиыр еті, жасыл пияз, дәмдеуіштер', dRu: 'говядина, зеленый лук, специи', price: '2790 тг' },
+      { cat: 'lagman', kz: 'Жылқы еті қосылған лағман', ru: 'Лагман из конины', dKz: '', dRu: '', price: '2590 тг' },
+      { cat: 'lagman', kz: 'Лазыру лагман', ru: 'Лазыру лагман', dKz: 'сиыр еті, ащы бұрыш, пияз, дәмдеуіштер', dRu: 'говядина, полугорький перец, лук репчатый, специи', price: '2230 тг' },
+      { cat: 'lagman', kz: 'Бас аспаздан', ru: 'Лагман от шеф-повара', dKz: 'тофу, асжапырақ, фунчоза, сиыр еті, дәмдеуіштер', dRu: 'тофу, шпинат, фунчоза, говядина, специи', price: '2390 тг' },
+      { cat: 'lagman', kz: 'Ерекше лағманы', ru: 'Особый лагман', dKz: 'асбұршақ, ақ және ағаш саңырауқұлақтар, көкөністер, дәмдеуіштер', dRu: 'зеленый горошек, вешенки и древесные грибы, овощи, специи', price: '2290 тг' },
+      { cat: 'lagman', kz: 'Ұйғыр лағманы', ru: 'Уйгурский лагман', dKz: 'шалқан, жандо, балдыркөк, сиыр еті, көкөністер, дәмдеуіштер', dRu: 'редька, джандо, говядина, сельдерей, овощи, специи', price: '2190 тг' },
+      { cat: 'lagman', kz: 'Жұмыртқа мен жусай қосылған лағман', ru: 'Джусай с яйцом лагман', dKz: 'жусай, жұмыртқа, көкөністер, дәмдеуіштер, етсіз', dRu: 'джусай, яйцо, овощи, специи, без мяса', price: '1790 тг' },
+      { cat: 'lagman', kz: 'Джусай ру лагманы', ru: 'Джусай ру лагман', dKz: 'жусай, сиыр еті, көкөністер, дәмдеуіштер', dRu: 'джусай, говядина, овощи, специи', price: '2190 тг' },
+      { cat: 'lagman', kz: 'Қабырғамен лағманы', ru: 'Лагман из ребрышек', dKz: 'қойдың қабырғасы, көкөністер, дәмдеуіштер', dRu: 'бараньи ребра, овощи, специи', price: '2690 тг' },
+      { cat: 'lagman', kz: 'Көкөніспен лағманы', ru: 'Овощной лагман', dKz: 'пекин қырыққабаты, көкөністер, дәмдеуіштер', dRu: 'пекинская капуста, овощи, специи', price: '1790 тг' },
+      { cat: 'lagman', kz: 'Керемет лағманы', ru: 'Супер лагман', dKz: 'сиыр еті, тауық сүбесі, ағаш саңырауқұлақтары, көкөністер, дәмдеуіштер', dRu: 'говядина, филе курицы, древесные грибы, овощи, специи', price: '2590 тг' },
+      { cat: 'lagman', kz: 'Үй лағманы', ru: 'Домашний лагман', dKz: 'сиыр еті, сәбіз, шалқан, картоп, көкөністер, дәмдеуіштер', dRu: 'говядина, морковь, редька, картофель, овощи, специи', price: '1890 тг' },
+      { cat: 'lagman', kz: 'Тауық етінен лағманы', ru: 'Лагман с курицей', dKz: 'тауық сүбесі, көкөністер, дәмдеуіштер', dRu: 'филе курицы, овощи, специи', price: '1790 тг' },
+      { cat: 'lagman', kz: 'Могуру лағманы', ru: 'Могуру лагман', dKz: 'сиыр еті, ақ саңырауқұлақтар, көкөністер, дәмдеуіштер', dRu: 'говядина, вешенки, овощи, специи', price: '2470 тг' },
+      { cat: 'lagman', kz: 'Чезыру лағманы', ru: 'Чезыру лагман', dKz: 'сиыр еті, баялды, көкөністер, пияз, дәмдеуіштер', dRu: 'говядина, баклажаны, овощи, лук репчатый, специи', price: '2390 тг' },
+      { cat: 'lagman', kz: 'Гуйру лағманы', ru: 'Гуйру лагман', dKz: 'сиыр еті, көкөністер, пияз, дәмдеуіштер', dRu: 'говядина, овощи, лук репчатый, специи', price: '1890 тг' },
+
+      // Цомяны
+      { cat: 'tsomyan', kz: 'Мампар цомян', ru: 'Мампар цомян', dKz: '', dRu: '', price: '2260 тг' },
+      { cat: 'tsomyan', kz: 'Дин дин цомян', ru: 'Дин дин цомян', dKz: '', dRu: '', price: '2190 тг' },
+      { cat: 'tsomyan', kz: 'Етпен цомян', ru: 'Мясной цомян', dKz: '', dRu: '', price: '2890 тг' },
+      { cat: 'tsomyan', kz: 'Ган бян цомян (ащы)', ru: 'Ган бян цомян (острый)', dKz: '', dRu: '', price: '2490 тг' },
+      { cat: 'tsomyan', kz: 'Ерекше цомян', ru: 'Особый цомян', dKz: 'қуырылған лағман, асбұршақ, ақ және ағаш саңырауқұлақтары, көкөністер, дәмдеуіштер', dRu: 'жареный лагман, зеленый горошек, вешенки и древесные грибы, овощи, специи', price: '2490 тг' },
+      { cat: 'tsomyan', kz: 'Гуйру цомян*', ru: 'Гуйру цомян*', dKz: 'қуырылған лағман, сиыр еті, көкөністер, пияз, дәмдеуіштер', dRu: 'жареный лагман, мелко нарезанная говядина, овощи, лук репчатый, специи', price: '2090 тг' },
+      { cat: 'tsomyan', kz: 'Суйру цомян', ru: 'Суйру цомян', dKz: 'қуырылған лағман, майда туралған сиыр еті, көкөністер, пияз, дәмдеуіштер', dRu: 'жареный лагман, мелко нарезанная говядина, овощи, лук репчатый, специи', price: '2090 тг' },
+      { cat: 'tsomyan', kz: 'Мошуру цомян', ru: 'Мошуру цомян', dKz: 'қуырылған лағман, сиыр еті, көкөністер, ағаш саңырауқұлақтары, пияз, дәмдеуіштер', dRu: 'жареный лагман, говядина, овощи, древесные грибы, лук репчатый, специи', price: '2470 тг' },
+      { cat: 'tsomyan', kz: 'Жұмыртқа мен жусай қосылған цомян', ru: 'Джусай с яйцом цомян', dKz: '', dRu: '', price: '1890 тг' },
+
+      // На компанию
+      { cat: 'company', kz: 'Ет тамақ (компанияға)', ru: 'Бешбармак (на компанию)', dKz: 'қамыр, туралған сиыр еті, қазы', dRu: 'тесто, говядина, казы', price: '17900 тг' },
+      { cat: 'company', cn: true, kz: 'Да пан Джи', ru: 'Да пан Джи', dKz: 'ерекше рецепт бойынша көкөністермен қуырылған тауық еті, гарнирге күріш немесе қамыр', dRu: 'курица обжаренная по особенному рецепту с овощами, гарнир рис или тесто', price: '10500 тг' },
+      { cat: 'company', cn: true, kz: 'Да пан ян ру', ru: 'Да пан ян ру', dKz: 'қой қабырғасы мен көкөністер, дәмдеуіштер, гарнирге күріш немесе қамыр', dRu: 'ребра баранины, овощи, свежие специи, гарнир рис или тесто', price: '12900 тг' },
+      { cat: 'company', kz: 'Бәліштегі палау', ru: 'Плов в пироге', dKz: '', dRu: '', price: '17900 тг' },
+      { cat: 'company', kz: '«Рамазан» фирмалық тағамы', ru: 'Фирменное блюдо «Рамазан»', dKz: '', dRu: '', price: '22950 тг' },
+      { cat: 'company', kz: 'Қуырдақ (қой етінен)', ru: 'Куырдак (из баранины)', dKz: '', dRu: '', price: '18900 тг' },
+
+      // Стейки
+      { cat: 'steaks', kz: 'Тибон / Рибай', ru: 'Тибон / Рибай', dKz: '', dRu: '', price: '4390 тг' },
+      { cat: 'steaks', kz: 'Семга', ru: 'Семга', dKz: '', dRu: '', price: '4690 тг' },
+      { cat: 'steaks', kz: 'Дорадо', ru: 'Дорадо', dKz: '', dRu: '', price: '4850 тг' },
+      { cat: 'steaks', kz: 'Шұжықтар ассортиі', ru: 'Ассорти из колбасок', dKz: '', dRu: '', price: '4490 тг' },
+
+      // Рыба
+      { cat: 'fish', cn: true, kz: 'Ганза ю', ru: 'Ганза ю', dKz: 'сұйық қамырдағы сазан бөлшектері', dRu: 'кусочки сазана в кляре', price: '6400 тг' },
+      { cat: 'fish', cn: true, kz: 'Хун шоу ю', ru: 'Хун шоу ю', dKz: 'қуырылған сазан балығы тұздықпен', dRu: 'обжаренный целый сазан под соусом', price: '6990 тг' },
+      { cat: 'fish', cn: true, kz: 'Свян ла ю', ru: 'Свян ла ю', dKz: 'қышқыл-ащы тұздықтағы сазан', dRu: 'жареный сазан в кисло-остром соусе', price: '6990 тг' },
+      { cat: 'fish', cn: true, kz: 'Пут хо ю', ru: 'Пут хо ю', dKz: 'қышқыл-тәтті тұздықтағы көксерке балығы, мейіз, алдын ала тапсырыс бойынша', dRu: 'судак в кисло-сладком соусе и изюм, по предзаказу', price: '7690 тг' },
+      { cat: 'fish', cn: true, kz: 'Ананас балық', ru: 'Рыба ананас', dKz: 'қышқыл-тұщы тұздықтағы көксерке сүбесі', dRu: 'филе судака в кисло-сладком соусе', price: '4590 тг' },
+      { cat: 'fish', cn: true, kz: 'Тансу Ю Куар', ru: 'Тансу Ю Куар', dKz: 'қышқыл-тұщы тұздықтағы көксерке сүбесі', dRu: 'филе судака в кисло-сладком соусе', price: '3290 тг' },
+      { cat: 'fish', kz: 'Өзбекше дайындалған сазан', ru: 'Сазан по-узбекски', dKz: '', dRu: '', price: '2390 тг' },
+      { cat: 'fish', kz: 'Мойва на шпажках', ru: 'Мойва на шпажках', dKz: '', dRu: '', price: '2690 тг' },
+      { cat: 'fish', kz: 'Сұйық қамырдағы корольдік асшаяндар', ru: 'Королевские креветки в кляре', dKz: '', dRu: '', price: '5390 тг' },
+
+      // Шашлыки
+      { cat: 'shashlik', kz: 'Кәуап ассортиі', ru: 'Ассорти из шашлыков', dKz: '', dRu: '', price: '17900 тг' },
+      { cat: 'shashlik', kz: 'Балық сеті', ru: 'Рыбный сет', dKz: '', dRu: '', price: '24900 тг' },
+      { cat: 'shashlik', kz: 'Тауық еті (кәуап)', ru: 'Окорочка (шашлык)', dKz: '', dRu: '', price: '1290 тг' },
+      { cat: 'shashlik', kz: 'Үйрек сүбесі', ru: 'Филе утки', dKz: '', dRu: '', price: '1290 тг' },
+      { cat: 'shashlik', kz: 'Тауық сүбесі', ru: 'Филе курицы', dKz: '', dRu: '', price: '1290 тг' },
+      { cat: 'shashlik', kz: 'Шампиньондар (кәуап)', ru: 'Шампиньоны (шашлык)', dKz: '', dRu: '', price: '1190 тг' },
+      { cat: 'shashlik', kz: 'Қабыршақтағы бауыр', ru: 'Печень в оболочке', dKz: '', dRu: '', price: '1290 тг' },
+      { cat: 'shashlik', kz: 'Тауық қанаттары', ru: 'Куриные крылышки', dKz: '', dRu: '', price: '1290 тг' },
+      { cat: 'shashlik', kz: 'Қой еті (кәуап)', ru: 'Баранина (шашлык)', dKz: '', dRu: '', price: '1450 тг' },
+      { cat: 'shashlik', kz: 'Люля Кебаб', ru: 'Люля Кебаб', dKz: '', dRu: '', price: '1390 тг' },
+
+      // Ассорти
+      { cat: 'assorti', kz: 'Ет ассортиі', ru: 'Мясное ассорти', dKz: '', dRu: '', price: '4390 тг' },
+      { cat: 'assorti', kz: 'Жемістер Ассортиі', ru: 'Ассорти из фруктов по сезону', dKz: 'маусымдық жемістер', dRu: 'фрукты по сезону', price: '3790 тг' },
+      { cat: 'assorti', kz: 'Кавказ тілімі', ru: 'Кавказская нарезка', dKz: '', dRu: '', price: '2490 тг' },
+      { cat: 'assorti', kz: 'Балық ассортиі', ru: 'Рыбное ассорти', dKz: '', dRu: '', price: '4990 тг' },
+
+      // Пицца
+      { cat: 'pizza', kz: 'Пицца Рамазан', ru: 'Пицца Рамазан', dKz: '', dRu: '', price: '3950 тг' },
+      { cat: 'pizza', kz: 'Пицца Пеперони', ru: 'Пицца Пепперони', dKz: '', dRu: '', price: '2890 тг' },
+      { cat: 'pizza', kz: 'Пицца Цезарь', ru: 'Пицца Цезарь', dKz: '', dRu: '', price: '2990 тг' },
+      { cat: 'pizza', kz: 'Пицца Маргарита', ru: 'Пицца Маргарита', dKz: '', dRu: '', price: '2790 тг' },
+      { cat: 'pizza', kz: 'Пицца сиыр етінен', ru: 'Пицца с говядиной', dKz: '', dRu: '', price: '3390 тг' },
+      { cat: 'pizza', kz: 'Пицца қозықұйрық қосылған', ru: 'Пицца с шампиньонами', dKz: '', dRu: '', price: '2890 тг' },
+
+      // Детское меню
+      { cat: 'kids', kz: 'Тауық сүбесінен кәуәп (фримен)', ru: 'Куриный шашлычок с фри', dKz: '', dRu: '', price: '1690 тг' },
+      { cat: 'kids', kz: 'Қуырылған тұшпара', ru: 'Пельмени жареные', dKz: '', dRu: '', price: '1550 тг' },
+      { cat: 'kids', kz: 'Қуырылған картоп қосылған тұшпара', ru: 'Вареники жареные', dKz: '', dRu: '', price: '1200 тг' },
+      { cat: 'kids', kz: 'Тауық еті (наггетстер)', ru: 'Куриные наггетсы', dKz: '', dRu: '', price: '2330 тг' },
+      { cat: 'kids', kz: 'Картоп пюресі қосылған шұжықтар', ru: 'Сосиски с пюре', dKz: '', dRu: '', price: '1690 тг' },
+      { cat: 'kids', kz: 'Үкі балапаны', ru: 'Совушка', dKz: '', dRu: '', price: '1750 тг' },
+      { cat: 'kids', kz: 'Ірімшік таяқшалары', ru: 'Сырные палочки', dKz: '', dRu: '', price: '1990 тг' },
+
+      // Гарниры
+      { cat: 'garnish', kz: 'Картоп пюресі', ru: 'Картофельное пюре', dKz: '', dRu: '', price: '500 тг' },
+      { cat: 'garnish', kz: 'Картоп фриі', ru: 'Картофельное фри', dKz: '', dRu: '', price: '850 тг' },
+      { cat: 'garnish', kz: 'Қайнатылған күріш', ru: 'Отварной рис', dKz: '', dRu: '', price: '660 тг' },
+      { cat: 'garnish', kz: 'Лагман қамыры', ru: 'Тесто лагманное', dKz: '', dRu: '', price: '610 тг' },
+      { cat: 'garnish', kz: 'Картоп тілімдері', ru: 'Картофельные дольки', dKz: '', dRu: '', price: '850 тг' },
+
+      // Выпечка и десерты
+      { cat: 'dessert', kz: 'Сиыр етінен жасалған самса (1 дана)', ru: 'Самса из говядины (1 шт.)', dKz: '', dRu: '', price: '590 тг' },
+      { cat: 'dessert', kz: 'Хачапури по-мегрельски', ru: 'Хачапури по-мегрельски', dKz: '', dRu: '', price: '2960 тг' },
+      { cat: 'dessert', kz: 'Геш нан', ru: 'Геш нан', dKz: '', dRu: '', price: '1390 тг' },
+      { cat: 'dessert', kz: 'Хычины (картоппен / ірімшікпен)', ru: 'Хычины (с картофелем / с сыром)', dKz: '', dRu: '', price: '1350 тг' },
+      { cat: 'dessert', kz: 'Чебуректер (етпен / жусаймен)', ru: 'Чебуреки (с мясом / с джусаем)', dKz: '', dRu: '', price: '1290 тг' },
+      { cat: 'dessert', kz: 'Джимомо (1 дана / қуырылған)', ru: 'Джимомо (1 шт. / жареные)', dKz: '', dRu: '', price: '300 тг' },
+      { cat: 'dessert', kz: 'Бауырсақ', ru: 'Бауырсаки', dKz: '', dRu: '', price: '690 тг' },
+      { cat: 'dessert', kz: 'Нан', ru: 'Лепешки', dKz: '', dRu: '', price: '350 тг' },
+      { cat: 'dessert', kz: 'Чизкейк Нью-Йорк', ru: 'Чизкейк Нью-Йорк', dKz: '', dRu: '', price: '1530 тг' },
+      { cat: 'dessert', kz: 'Чизкейк жабайы жидектермен', ru: 'Чизкейк с лесными ягодами', dKz: '', dRu: '', price: '1750 тг' },
+      { cat: 'dessert', kz: 'Чизкейк Карамельный', ru: 'Чизкейк Карамельный', dKz: '', dRu: '', price: '1790 тг' },
+      { cat: 'dessert', kz: '«Сникерс»', ru: '«Сникерс»', dKz: '', dRu: '', price: '1760 тг' },
+      { cat: 'dessert', kz: 'Бал торты', ru: 'Медовик торт', dKz: '', dRu: '', price: '1640 тг' },
+      { cat: 'dessert', kz: 'Үш шоколадты торт', ru: 'Три шоколада торт', dKz: '', dRu: '', price: '2150 тг' },
+      { cat: 'dessert', kz: 'Брауни тәтті тоқаш', ru: 'Пирожное Брауни', dKz: '', dRu: '', price: '1640 тг' },
+      { cat: 'dessert', kz: 'Үш есе шоколадты торт', ru: 'Тройной шоколад торт', dKz: '', dRu: '', price: '2150 тг' },
+
+      // Напитки и чай
+      { cat: 'drinks', kz: 'Bubble 0.5 л', ru: 'Bubble 0.5 л', dKz: '', dRu: '', price: '1690 тг' },
+      { cat: 'drinks', kz: 'Bubble tea 0.5 л', ru: 'Bubble tea 0.5 л', dKz: '', dRu: '', price: '1690 тг' },
+      { cat: 'drinks', kz: 'Американо', ru: 'Американо', dKz: '', dRu: '', price: '790 тг' },
+      { cat: 'drinks', kz: 'Капучино', ru: 'Капучино', dKz: '', dRu: '', price: '1150 тг' },
+      { cat: 'drinks', kz: 'Латте', ru: 'Латте', dKz: '', dRu: '', price: '1050 тг' },
+      { cat: 'drinks', kz: 'Екі еселенген эспрессо', ru: 'Двойной эспрессо', dKz: '', dRu: '', price: '1150 тг' },
+      { cat: 'drinks', kz: 'Шұбат (0,4 л / 1 л)', ru: 'Шубат (0,4 л / 1 л)', dKz: '', dRu: '', price: '1300 / 2500 тг' },
+      { cat: 'drinks', kz: 'Қымыз (0,4 л / 1 л)', ru: 'Кумыс (0,4 л / 1 л)', dKz: '', dRu: '', price: '1200 / 2300 тг' },
+      { cat: 'drinks', kz: 'Жалбыз әк лимонады (1 л)', ru: 'Лимонад с мятой и лаймом (1 л)', dKz: '', dRu: '', price: '2090 тг' },
+      { cat: 'drinks', kz: 'Мохито (0,4 л / 1 л)', ru: 'Мохито (0,4 л / 1 л)', dKz: '', dRu: '', price: '750 / 1920 тг' },
+      { cat: 'drinks', kz: '«Рамазан» лимонады (1 л)', ru: 'Лимонад «Рамазан» (1 л)', dKz: '', dRu: '', price: '2090 тг' },
+      { cat: 'drinks', kz: 'Кептірілген жемістер компоты (0,4 л / 1 л)', ru: 'Компот из сухофруктов (0,4 л / 1 л)', dKz: '', dRu: '', price: '550 / 990 тг' },
+      { cat: 'drinks', kz: 'Квас (0,4 л / 1 л)', ru: 'Квас (0,4 л / 1 л)', dKz: '', dRu: '', price: '550 / 990 тг' },
+      { cat: 'drinks', kz: '«Барбарис» лимонады (0,4 л / 1 л)', ru: 'Лимонад «Барбарис» (0,4 л / 1 л)', dKz: '', dRu: '', price: '550 / 990 тг' },
+      { cat: 'drinks', kz: '«Буратино» лимонады (0,4 л / 1 л)', ru: 'Лимонад «Буратино» (0,4 л / 1 л)', dKz: '', dRu: '', price: '550 / 990 тг' },
+      { cat: 'drinks', kz: 'Мин. су (0,4 л / 1 л)', ru: 'Мин. вода (0,4 л / 1 л)', dKz: '', dRu: '', price: '400 / 750 тг' },
+      { cat: 'drinks', kz: 'Фьюс чай (0,4 л / 1 л)', ru: 'Фьюз чай (0,4 л / 1 л)', dKz: '', dRu: '', price: '750 / 1090 тг' },
+      { cat: 'drinks', kz: 'Coca-Cola, Fanta, Sprite (0,4 л / 1 л)', ru: 'Coca-Cola, Fanta, Sprite (0,4 л / 1 л)', dKz: '', dRu: '', price: '750 / 1090 тг' },
+      { cat: 'drinks', kz: 'Шырын ассортиментте (1 л)', ru: 'Сок в ассортименте (1 л)', dKz: '', dRu: '', price: '1340 тг' },
+      { cat: 'drinks', kz: 'Балалар шырыны 0,2 л', ru: 'Сок детский 0,2 л', dKz: '', dRu: '', price: '650 тг' },
+      { cat: 'drinks', kz: 'Сүт коктейлі (0,4 л)', ru: 'Молочный коктейль (0,4 л)', dKz: '', dRu: '', price: '1290 тг' },
+      { cat: 'drinks', kz: 'Үй лимонады (1 л)', ru: 'Домашний лимонад (1 л)', dKz: '', dRu: '', price: '2090 тг' },
+      { cat: 'drinks', kz: 'Фрештер ассортиментте 0,25 л', ru: 'Фреши в ассортименте 0,25 л', dKz: 'апельсин, алма-сәбіз, алма-балдыркөк, алма', dRu: 'апельсин, яблоко-морковь, яблоко-сельдерей, яблоко', price: '1290 тг' },
+      { cat: 'drinks', kz: 'Жидек қоспасы шайы', ru: 'Чай ягодный микс', dKz: '', dRu: '', price: '2350 тг' },
+      { cat: 'drinks', kz: 'Мандарин – жалбыз шайы', ru: 'Чай мандарин – мята', dKz: '', dRu: '', price: '1920 тг' },
+      { cat: 'drinks', kz: 'Қызыл апельсин және шырғанақ шайы', ru: 'Чай красный апельсин и облепиха', dKz: '', dRu: '', price: '2350 тг' },
+      { cat: 'drinks', kz: 'Қызыл қарақат және райхан шайы', ru: 'Чай красная смородина и базилик', dKz: '', dRu: '', price: '2350 тг' },
+      { cat: 'drinks', kz: 'Тарымен шай', ru: 'Чай с пшеном', dKz: '', dRu: '', price: '1150 тг' },
+      { cat: 'drinks', kz: '«Ауылым» шайы', ru: 'Чай «Ауылым»', dKz: '', dRu: '', price: '650 тг' },
+      { cat: 'drinks', cn: true, kz: '«Хуа-ца» шайы (Дүнген мерекелік шайы)', ru: 'Чай «Хуа-ца» (Дунганский праздничный чай)', dKz: 'жаңғақ, кептірілген өрік, жасыл жапырақты қытай шайы, нават, шие, мейіз', dRu: 'грецкие орехи, курага, зеленый листовой китайский чай, нават, вишня, изюм', price: '2970 тг' },
+      { cat: 'drinks', kz: 'Марокко шайы', ru: 'Марокканский чай', dKz: '', dRu: '', price: '1800 тг' },
+      { cat: 'drinks', kz: 'Зімбір шайы', ru: 'Имбирный чай', dKz: '', dRu: '', price: '1650 тг' },
+      { cat: 'drinks', kz: 'Ташкен шайы', ru: 'Ташкентский чай', dKz: '', dRu: '', price: '1650 тг' },
+      { cat: 'drinks', kz: 'Аткян шай (кесе)', ru: 'Аткян чай (пиалка)', dKz: '', dRu: '', price: '890 тг' },
+      { cat: 'drinks', kz: 'Аткян шай (кесе) 2Х', ru: 'Аткян чай (пиалка) 2Х', dKz: '', dRu: '', price: '1390 тг' },
+      { cat: 'drinks', kz: 'Қара шай (кесе / шәйнек)', ru: 'Черный чай (чашка / чайник)', dKz: '', dRu: '', price: '250 / 650 тг' },
+      { cat: 'drinks', kz: 'Сүт қосылған қара шай (кесе / шәйнек)', ru: 'Черный чай с молоком (чашка / чайник)', dKz: '', dRu: '', price: '350 / 890 тг' },
+      { cat: 'drinks', kz: 'Жасыл шай (кесе / шәйнек)', ru: 'Зеленый чай (чашка / чайник)', dKz: '', dRu: '', price: '250 / 690 тг' },
+      { cat: 'drinks', kz: 'Лимон', ru: 'Лимон', dKz: '', dRu: '', price: '250 тг' }
+    ];
+
+    const categoryIcons = {
+      breakfast: '🍳',
+      salads: '🥗',
+      soups: '🍲',
+      hot: '🍛',
+      lagman: '🍜',
+      tsomyan: '🍝',
+      company: '🥘',
+      steaks: '🥩',
+      fish: '🐟',
+      shashlik: '🍢',
+      assorti: '🍱',
+      pizza: '🍕',
+      kids: '🧸',
+      garnish: '🍟',
+      dessert: '🍰',
+      drinks: '🫖'
+    };
+
+    const categoryPalettes = {
+      breakfast: ['#e6f5ec', '#c5e8d4', '#146c43'],
+      salads: ['#e3f7eb', '#bce8cd', '#198754'],
+      soups: ['#f5efe6', '#e8d7c0', '#8c5319'],
+      hot: ['#e9f5ee', '#cbe6d6', '#0b462b'],
+      lagman: ['#f7ece8', '#ebd2c8', '#a63429'],
+      tsomyan: ['#f5efe8', '#e6d8c8', '#8f4722'],
+      company: ['#eef6f1', '#cde3d6', '#0b462b'],
+      steaks: ['#f6eaea', '#e8caca', '#8a2323'],
+      fish: ['#e6f3f7', '#c5e3ed', '#16607a'],
+      shashlik: ['#f5ece6', '#e6d2c5', '#7d3818'],
+      assorti: ['#ebf5ef', '#cde5d6', '#146c43'],
+      pizza: ['#f7f0e6', '#ebd9c0', '#9c5a14'],
+      kids: ['#eef7e6', '#d6ebc5', '#3d7a1c'],
+      garnish: ['#f7f4e6', '#ebe3c0', '#857014'],
+      dessert: ['#f7ebf0', '#ebd0dc', '#8f2952'],
+      drinks: ['#e6f5f0', '#c2e8db', '#0f6b50']
+    };
+
+    function drawDishCanvas(canvas, dish) {
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = 480;
+      const h = canvas.height = 280;
+      const pal = categoryPalettes[dish.cat] || ['#e6f4ed', '#cde5d8', '#146c43'];
+
+      // Градиентный фон карточки
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, pal[0]);
+      grad.addColorStop(1, pal[1]);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Восточный геометрический узор на фоне
+      ctx.strokeStyle = 'rgba(11, 70, 43, 0.08)';
+      ctx.lineWidth = 2;
+      for (let x = -40; x < w + 60; x += 60) {
+        for (let y = -40; y < h + 60; y += 60) {
+          ctx.beginPath();
+          ctx.arc(x, y, 26, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      // Декоративная тарелка по центру
+      ctx.save();
+      ctx.shadowColor = 'rgba(11, 70, 43, 0.16)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 8;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2 - 6, 76, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Ободок тарелки с восточным золотым пунктиром
+      ctx.strokeStyle = '#c59b38';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2 - 6, 66, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Иконка блюда
+      const icon = dish.cn ? '🐉' : (categoryIcons[dish.cat] || '🍽️');
+      ctx.font = '56px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(icon, w / 2, h / 2 - 4);
+
+      // Подпись внизу картинки
+      ctx.fillStyle = pal[2];
+      ctx.font = '600 13px Montserrat, sans-serif';
+      const label = (currentLang === 'kz' ? dish.kz : dish.ru).slice(0, 34);
+      ctx.fillText(label, w / 2, h - 22);
+    }
+
+    function renderTabs() {
+      const wrap = document.getElementById('categoryTabs');
+      wrap.innerHTML = '';
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'cat-tab' +
+          (cat.id === 'chinese' ? ' chinese-tab' : '') +
+          (currentCategory === cat.id ? ' active' : '');
+        btn.textContent = currentLang === 'kz' ? cat.kz : cat.ru;
+        btn.onclick = () => selectCategory(cat.id);
+        wrap.appendChild(btn);
+      });
+    }
+
+    function triggerDragonAnimation() {
+      const overlay = document.getElementById('dragonOverlay');
+      document.getElementById('dragonTitle').textContent =
+        currentLang === 'kz' ? 'Қытай мәзірі' : 'Китайское меню';
+      document.getElementById('dragonSub').textContent =
+        currentLang === 'kz' ? 'Шығыс дәмі • Қызмет көрсету 10%' : 'Восточный вкус • Обслуживание 10%';
+
+      overlay.classList.remove('active');
+      void overlay.offsetWidth;
+      overlay.classList.add('active');
+
+      setTimeout(() => {
+        overlay.classList.remove('active');
+      }, 2000);
+    }
+
+    function selectCategory(catId) {
+      currentCategory = catId;
+      if (catId === 'chinese') {
+        triggerDragonAnimation();
+      }
+      renderTabs();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menuContainer');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      container.innerHTML = '';
+
+      const filteredDishes = dishes.filter(d => {
+        const matchesCat =
+          currentCategory === 'all' ||
+          (currentCategory === 'chinese' && d.cn) ||
+          d.cat === currentCategory;
+
+        if (!matchesCat) return false;
+        if (!query) return true;
+
+        const hay = `${d.kz} ${d.ru} ${d.dKz} ${d.dRu}`.toLowerCase();
+        return hay.includes(query);
+      });
+
+      if (filteredDishes.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:50px 20px; color:var(--text-muted);">
+          ${currentLang === 'kz' ? 'Ештеңе табылмады' : 'По вашему запросу ничего не найдено'}
+        </div>`;
+        return;
+      }
+
+      // Группируем по категориям
+      const grouped = {};
+      filteredDishes.forEach(d => {
+        const key = currentCategory === 'chinese' ? 'chinese' : d.cat;
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(d);
+      });
+
+      Object.keys(grouped).forEach(catKey => {
+        const catObj = categories.find(c => c.id === catKey) || { ru: 'Меню', kz: 'Мәзір' };
+        const section = document.createElement('section');
+
+        const header = document.createElement('div');
+        header.className = 'section-header';
+        header.innerHTML = `
+          <h2 class="section-title">
+            <span class="section-ornament">❖</span>
+            <span>${currentLang === 'kz' ? catObj.kz : catObj.ru}</span>
+          </h2>
+          <span class="section-service-tag">🛎️ ${i18n[currentLang].sectionService}</span>
+        `;
+        section.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'dishes-grid';
+
+        grouped[catKey].forEach(dish => {
+          const title = currentLang === 'kz' ? dish.kz : dish.ru;
+          const desc = (currentLang === 'kz' ? dish.dKz : dish.dRu) || i18n[currentLang].noDesc;
+
+          const card = document.createElement('article');
+          card.className = 'dish-card';
+          card.onclick = () => openDishModal(dish);
+
+          const imgWrap = document.createElement('div');
+          imgWrap.className = 'dish-img-wrap';
+
+          const canvas = document.createElement('canvas');
+          drawDishCanvas(canvas, dish);
+          imgWrap.appendChild(canvas);
+
+          if (dish.cn) {
+            const badge = document.createElement('span');
+            badge.className = 'dish-badge cn';
+            badge.textContent = currentLang === 'kz' ? 'Қытай асханасы' : 'Китайская кухня';
+            imgWrap.appendChild(badge);
+          }
+
+          const body = document.createElement('div');
+          body.className = 'dish-body';
+          body.innerHTML = `
+            <h3 class="dish-title">${title}</h3>
+            <p class="dish-sub">${desc}</p>
+            <div class="dish-footer">
+              <span class="dish-price">${dish.price}</span>
+              <span class="dish-more">${i18n[currentLang].moreBtn}</span>
+            </div>
+          `;
+
+          card.appendChild(imgWrap);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        container.appendChild(section);
+      });
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('btnRu').classList.toggle('active', lang === 'ru');
+      document.getElementById('btnKz').classList.toggle('active', lang === 'kz');
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) {
+          el.innerHTML = i18n[lang][key];
+        }
+      });
+
+      document.getElementById('searchInput').placeholder = i18n[lang].searchPlaceholder;
+      renderTabs();
+      renderMenu();
+    }
+
+    function openContactsModal() {
+      document.getElementById('contactsModal').classList.add('open');
+    }
+
+    function openDishModal(dish) {
+      const title = currentLang === 'kz' ? dish.kz : dish.ru;
+      const altTitle = currentLang === 'kz' ? dish.ru : dish.kz;
+      const desc = (currentLang === 'kz' ? dish.dKz : dish.dRu) || i18n[currentLang].noDesc;
+
+      const wrap = document.getElementById('modalCanvasWrap');
+      wrap.innerHTML = '';
+      const canvas = document.createElement('canvas');
+      drawDishCanvas(canvas, dish);
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      wrap.appendChild(canvas);
+
+      document.getElementById('modalDishName').textContent = title;
+      document.getElementById('modalDishAltName').textContent = title !== altTitle ? altTitle : '';
+      document.getElementById('modalDishDesc').textContent = desc;
+      document.getElementById('modalDishPrice').textContent = dish.price;
+
+      document.getElementById('dishModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    function copyPhone(phone, btn) {
+      navigator.clipboard.writeText(phone).then(() => {
+        const old = btn.textContent;
+        btn.textContent = '✓';
+        setTimeout(() => btn.textContent = old, 1500);
+      });
+    }
+
+    // Инициализация
+    renderTabs();
+    renderMenu();
+  </script>
+</body>
+</html>
